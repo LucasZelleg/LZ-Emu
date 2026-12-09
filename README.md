@@ -4,17 +4,19 @@
 
 ## Etat d'avancement
 
-[~] Memory Map
+:construction: Memory Map
 
-[ ] CPU
+:x: CPU
 
-[ ] PPU (Background, Window, Sprites)
+:x: PPU (Background, Window, Sprites)
 
-[ ] Screen
+:x: Ecran
 
-[ ] Sauvegardes externes (`.sav`)
+:x: Sauvegardes externes (`.sav`)
 
-[ ] Sound
+:x: Son
+
+:x: Logiciel
 
 ## LICENCE
 
