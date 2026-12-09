@@ -25,3 +25,7 @@ memoryMap initialiseMemory(void) {
     memory->rom0[0] = 10;
     return memory;
 };
+
+void destroyMemory(memoryMap memory) {
+    free(memory);
+}

@@ -37,5 +37,6 @@ int main(void) {
     for (int i = 0; i<16; i++) {
         printf("%d\n", valeur[i]);
     }
+    destroyGB(console);
     return 0;
 }

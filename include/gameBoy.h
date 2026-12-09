@@ -10,5 +10,6 @@ struct gameBoy {
     memoryMap memory;
 };
 gameBoy newGB(const char *rom);
+void destroyGB(gameBoy GB);
 
 #endif

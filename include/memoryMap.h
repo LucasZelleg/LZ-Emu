@@ -17,5 +17,6 @@ struct memoryMap {
     int registreIE[1];
 };
 memoryMap initialiseMemory();
+void destroyMemory(memoryMap memory);
 
 #endif

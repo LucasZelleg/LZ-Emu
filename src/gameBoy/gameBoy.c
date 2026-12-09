@@ -27,3 +27,8 @@ gameBoy newGB(const char *rom) {
     GB->memory = initialiseMemory();
     return GB;
 };
+
+void destroyGB(gameBoy GB) {
+    destroyMemory(GB->memory);
+    free(GB);
+}
