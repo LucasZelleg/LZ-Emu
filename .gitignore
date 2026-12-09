@@ -2,3 +2,4 @@ build/*
 !build/info.txt
 roms
 README(test).md
+src/gameBoy/components/memoryMap.txt
