@@ -18,7 +18,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include "gameBoy.h"
-#include "memoryMap.h"
+#include "memory.h"
 
 int main(void) {
     char zelda[] = "../roms/Zelda.gb";

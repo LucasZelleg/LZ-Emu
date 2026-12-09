@@ -3,8 +3,8 @@
 #ifndef DEF_MEMORYMAP
 #define DEF_MEMORYMAP
 
-typedef struct memoryMap* memoryMap;
-struct memoryMap {
+typedef struct memory* memory;
+struct memory {
     int rom0[16384];
     int romX[16384];
     int vram[8192];
@@ -16,7 +16,7 @@ struct memoryMap {
     int hram[127];
     int registreIE[1];
 };
-memoryMap initialiseMemory();
-void destroyMemory(memoryMap memory);
+memory initialiseMemory();
+void destroyMemory(memory memory);
 
 #endif

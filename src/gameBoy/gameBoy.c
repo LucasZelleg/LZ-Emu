@@ -17,7 +17,7 @@
  */
 #include <stdio.h>
 #include <stdlib.h>
-#include "memoryMap.h"
+#include "memory.h"
 #include "gameBoy.h"
 
 gameBoy newGB(const char *rom) {

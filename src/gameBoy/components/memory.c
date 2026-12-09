@@ -17,15 +17,15 @@
  */
 #include <stdio.h>
 #include <stdlib.h>
-#include "memoryMap.h"
+#include "memory.h"
 
-memoryMap initialiseMemory(void) {
-    memoryMap memory = NULL;
-    memory = malloc(sizeof(struct memoryMap));
+memory initialiseMemory(void) {
+    memory memory = NULL;
+    memory = malloc(sizeof(struct memory));
     memory->rom0[0] = 10;
     return memory;
 };
 
-void destroyMemory(memoryMap memory) {
+void destroyMemory(memory memory) {
     free(memory);
 }
