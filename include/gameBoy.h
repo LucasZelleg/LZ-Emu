@@ -4,9 +4,9 @@
 
 typedef struct gameBoy* gameBoy;
 struct gameBoy {
+    FILE* rom;
     memoryMap memory;
 };
-struct gameBoy;
-gameBoy newGB();
+gameBoy newGB(const char *rom);
 
 #endif
