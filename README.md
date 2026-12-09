@@ -4,12 +4,17 @@
 
 ## Etat d'avancement
 
-- [~] Memory Map
-- [ ] CPU
-- [ ] PPU (Background, Window, Sprites)
-- [ ] Screen
-- [ ] Sauvegardes externes (`.sav`)
-- [ ] Sound
+[~] Memory Map
+
+[ ] CPU
+
+[ ] PPU (Background, Window, Sprites)
+
+[ ] Screen
+
+[ ] Sauvegardes externes (`.sav`)
+
+[ ] Sound
 
 ## LICENCE
 
@@ -20,3 +25,8 @@ Ce projet est un logiciel libre distribué sous les termes de la licence **GNU G
 Consultez le fichier [LICENSE](LICENSE) pour obtenir le texte complet de la licence.
 
 > **Avertissement légal :** LZ Emu est un projet indépendant. Aucune ROM commerciale ni fichier BIOS/Boot ROM sous copyright Nintendo n'est inclus ou distribué avec ce logiciel.
+
+## A propos
+
+LZ Emu est un projet passion développé sur mon temps libre sans aucun but particulié.
+Le code est certifié 100% humain et 0% IA
