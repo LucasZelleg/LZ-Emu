@@ -6,7 +6,6 @@
 
 typedef struct gameBoy* gameBoy;
 struct gameBoy {
-    FILE* rom;
     memory memory;
 };
 gameBoy newGB(const char *rom);

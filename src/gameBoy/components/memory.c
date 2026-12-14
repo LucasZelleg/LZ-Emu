@@ -19,13 +19,55 @@
 #include <stdlib.h>
 #include "memory.h"
 
-memory initialiseMemory(void) {
+memory initialiseMemory(const char *file) {
     memory memory = NULL;
     memory = malloc(sizeof(struct memory));
-    memory->rom0[0] = 10;
+    FILE* roms = NULL;
+    roms = fopen(file, "rb");
+    if (roms != NULL) {
+        memory->boolChargedRom = 0;
+    }
+    else {
+        memory->boolChargedRom = 1;
+    }
+    fseek(roms, 0, SEEK_END);
+    int tailleRom = ftell(roms);
+    memory->rom = malloc(tailleRom * sizeof(int));
+    fseek(roms, 0, 0);
+    for (int i = 0; i<tailleRom; i++) {
+        memory->rom[i] = fgetc(roms);
+    }
+    fclose(roms);
     return memory;
 };
 
 void destroyMemory(memory memory) {
+    free(memory->rom);
     free(memory);
+};
+
+int readMemoryAdesse(memory memory, int adresse) {
+    int data;
+    if (adresse <= 16383) {//3FFF
+        if (memory->boolChargedRom) {
+            data = 255;
+        }
+        else {
+            data = memory->rom[adresse];
+        }
+    }
+    else if (adresse <= 32767) {}//7FFF
+    else if (adresse <= 40959) {}//9FFF
+    else if (adresse <= 49151) {}//BFFF
+    else if (adresse <= 53247) {}//CFFF
+    else if (adresse <= 65023) {}//FDFF
+    else if (adresse <= 65182) {}//FE9E
+    else if (adresse <= 65279) {}//FEFF
+    else if (adresse <= 65407) {}//FF7F
+    else if (adresse <= 65534) {}//FFFE
+    else if (adresse <= 65535) {}//FFFF
+    else {
+        data = -1;
+    }
+    return data;
 }

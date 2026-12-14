@@ -5,8 +5,8 @@
 
 typedef struct memory* memory;
 struct memory {
-    int rom0[16384];
-    int romX[16384];
+    int* rom;
+    int boolChargedRom;
     int vram[8192];
     int sram[8192];
     int wram0[4096];
@@ -16,7 +16,8 @@ struct memory {
     int hram[127];
     int registreIE[1];
 };
-memory initialiseMemory();
+memory initialiseMemory(const char *rom);
 void destroyMemory(memory memory);
+int readMemoryAdesse(memory memory, int adresse);
 
 #endif
