@@ -17,8 +17,10 @@
  */
 #include <stdio.h>
 #include <stdlib.h>
+#include <stdint.h>
 #include "memory.h"
 #include "gameBoy.h"
+#include "boolean.h"
 
 /**
 

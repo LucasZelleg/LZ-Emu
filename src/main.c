@@ -17,8 +17,10 @@
  */
 #include <stdio.h>
 #include <stdlib.h>
+#include <stdint.h>
 #include "gameBoy.h"
 #include "memory.h"
+#include "boolean.h"
 
 int main(void) {
     char zelda[] = "../roms/Zelda.gb";
@@ -26,9 +28,9 @@ int main(void) {
     char mario2[] = "../roms/Mario2.gb";
     char tetris[] = "../roms/Tetris.gb";
     char wario[] = "../roms/Wario.gb";
-    gameBoy console = newGB(tetris);
-    printf("OUI\n");
-    printf("%d\n", readMemoryAdesse(console->memory, 16383));
+    gameBoy console = newGB(zelda);
+    testReadMemoryAdresse(console->memory);
     destroyGB(console);
+    printf("░░▒▒▓▓██\n");
     return 0;
 }
