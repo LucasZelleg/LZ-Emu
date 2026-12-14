@@ -107,15 +107,8 @@ int readMemoryAdresse(memory memory, uint16_t adresse) {
     return data;
 }
 
-void testReadMemoryAdresse(memory memory) {
-    uint8_t savVram = memory->vram[0x1000];
-    uint8_t savSram = memory->sram[0x1000];
-    uint8_t savWram0 = memory->wram0[0xBAD];
-    uint8_t savWramX = memory->wramX[0xBAD];
-    uint8_t savOam = memory->oam[0x77];
-    uint8_t savRegistreES = memory->registresES[0x77];
-    uint8_t savHram = memory->hram[0x10];
-    uint8_t savRegistreIE = memory->registreIE[0];
+void testReadMemoryAdresse(void) {
+    memory memory = initialiseMemory("../roms/Tetris.gb");
     memory->vram[0x1000] = 0xA1;
     memory->sram[0x1000] = 0xA2;
     memory->wram0[0xBAD] = 0xA3;
@@ -126,22 +119,14 @@ void testReadMemoryAdresse(memory memory) {
     memory->registreIE[0] = 0xA8;
     printf("Test rom0 : %#x\n", readMemoryAdresse(memory, 0x2000));
     printf("Test romX : %#x\n", readMemoryAdresse(memory, 0x5000));
-    printf("Test vram : %#x\n", readMemoryAdresse(memory, 0x9000));
-    printf("Test sram : %#x\n", readMemoryAdresse(memory, 0xB000));
-    printf("Test wram0 : %#x\n", readMemoryAdresse(memory, 0xCBAD));
-    printf("Test wramX : %#x\n", readMemoryAdresse(memory, 0xDBAD));
-    printf("Test Echo Ram 1 : %#x\n", readMemoryAdresse(memory, 0xEBAD));
-    printf("Test Echo Ram 2 : %#x\n", readMemoryAdresse(memory, 0xFBAD));
-    printf("Test OAM : %#x\n", readMemoryAdresse(memory, 0xFE77));
-    printf("Test Registre ES : %#x\n", readMemoryAdresse(memory, 0xFF77));
-    printf("Test HRAM : %#x\n", readMemoryAdresse(memory, 0xFF90));
-    printf("Test Registre IE : %#x\n", readMemoryAdresse(memory, 0xFFFF));
-    memory->vram[0x1000] = savVram;
-    memory->sram[0x1000] = savSram;
-    memory->wram0[0xBAD] = savWram0;
-    memory->wramX[0xBAD] = savWramX;
-    memory->oam[0x77] = savOam;
-    memory->registresES[0x77] = savRegistreES;
-    memory->hram[0x10] = savHram;
-    memory->registreIE[0] = savRegistreIE;
+    printf("Test vram (0xa1) : %#x\n", readMemoryAdresse(memory, 0x9000));
+    printf("Test sram (0xa2) : %#x\n", readMemoryAdresse(memory, 0xB000));
+    printf("Test wram0 (0xa3) : %#x\n", readMemoryAdresse(memory, 0xCBAD));
+    printf("Test wramX (0xa4) : %#x\n", readMemoryAdresse(memory, 0xDBAD));
+    printf("Test Echo Ram 1 (0xa3) : %#x\n", readMemoryAdresse(memory, 0xEBAD));
+    printf("Test Echo Ram 2 (0xa4) : %#x\n", readMemoryAdresse(memory, 0xFBAD));
+    printf("Test OAM (0xa5) : %#x\n", readMemoryAdresse(memory, 0xFE77));
+    printf("Test Registre ES (0xa6) : %#x\n", readMemoryAdresse(memory, 0xFF77));
+    printf("Test HRAM (0xa7) : %#x\n", readMemoryAdresse(memory, 0xFF90));
+    printf("Test Registre IE (0xa8) : %#x\n", readMemoryAdresse(memory, 0xFFFF));
 }

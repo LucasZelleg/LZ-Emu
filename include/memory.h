@@ -20,6 +20,6 @@ struct memory {
 memory initialiseMemory(const char *rom);
 void destroyMemory(memory memory);
 int readMemoryAdresse(memory memory, uint16_t adresse);
-void testReadMemoryAdresse(memory memory);
+void testReadMemoryAdresse(void);
 
 #endif

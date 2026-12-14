@@ -29,7 +29,7 @@ int main(void) {
     char tetris[] = "../roms/Tetris.gb";
     char wario[] = "../roms/Wario.gb";
     gameBoy console = newGB(zelda);
-    testReadMemoryAdresse(console->memory);
+    testReadMemoryAdresse();
     destroyGB(console);
     printf("░░▒▒▓▓██\n");
     return 0;
