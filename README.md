@@ -1,3 +1,4 @@
+![LZ-Emu Banner](images/banner.png)
 # LZ Emu
 ![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg)
 ![Language: C](https://img.shields.io/badge/Language-C-brightgreen.svg)
