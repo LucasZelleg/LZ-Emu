@@ -5,11 +5,11 @@
 #ifndef DEF_GAMEBOY
 #define DEF_GAMEBOY
 
-typedef struct gameBoy* gameBoy;
-struct gameBoy {
-    memory memory;
+typedef struct GameBoy* GameBoy;
+struct GameBoy {
+    Memory memory;
 };
-gameBoy newGB(const char *rom);
-void destroyGB(gameBoy GB);
+GameBoy create_gameboy(const char *rom);
+void destroy_gameboy(GameBoy GB);
 
 #endif

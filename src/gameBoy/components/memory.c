@@ -21,47 +21,47 @@
 #include "memory.h"
 #include "boolean.h"
 
-memory initialiseMemory(const char *file) {
-    memory memory = NULL;
-    memory = malloc(sizeof(struct memory));
-    FILE* dataGame = NULL;
-    dataGame = fopen(file, "rb");
-    if (dataGame != NULL) {
-        memory->boolChargedRom = 0;
+
+static void type_mbc(Memory memory) {
+    uint8_t octet0147 = memory->rom[0x0147];
+    if (octet0147 == 0x00 || octet0147 == 0x08 || octet0147 == 0x09) {
+        memory->version_mbc = 0;
     }
-    else {
-        memory->boolChargedRom = 1;
+    else if (octet0147 == 0x01 || octet0147 == 0x03) {
+        memory->version_mbc = 1;
     }
-    fseek(dataGame, 0, SEEK_END);
-    int tailleRom = ftell(dataGame);
-    memory->rom = malloc(tailleRom * sizeof(uint8_t));
-    fseek(dataGame, 0, 0);
-    for (int i = 0; i<tailleRom; i++) {
-        memory->rom[i] = fgetc(dataGame);
-    }
-    fclose(dataGame);
-    return memory;
 };
 
-void destroyMemory(memory memory) {
+Memory create_memory(const char *file) {
+    Memory memory = NULL;
+    memory = malloc(sizeof(struct Memory));
+    //Ouverture et lecture de la ROM pour la stocké en RAM
+    FILE* data_game = NULL;
+    data_game = fopen(file, "rb");
+    fseek(data_game, 0, SEEK_END);
+    int taille_rom = ftell(data_game);
+    memory->rom = malloc(taille_rom * sizeof(uint8_t));
+    fseek(data_game, 0, 0);
+    for (int i = 0; i<taille_rom; i++) {
+        memory->rom[i] = fgetc(data_game);
+    }
+    fclose(data_game);
+    type_mbc(memory);
+    return memory;
+};      
+
+void destroy_memory(Memory memory) {
     free(memory->rom);
     free(memory);
 };
 
-int readMemoryAdresse(memory memory, uint16_t adresse) {
-    uint8_t data = -1;
+int read_memory(Memory memory, uint16_t adresse) {
+    uint8_t data = 0xEE;
     if (adresse <= 0x3FFF) {
-        if (memory->boolChargedRom) {
-            data = 0xFF;
-        }
-        else {
-            data = memory->rom[adresse];
-        }
+        data = memory->rom[adresse];
     }
     else if (adresse <= 0x7FFF) {
-        uint16_t ad147 = memory->rom[0x0147];
-        uint16_t ad148 = memory->rom[0x0148];
-        if (ad147 == 0 && ad148 == 0) {
+        if (memory->version_mbc == 0) {
             data = memory->rom[adresse];
         }
         else {
@@ -73,18 +73,18 @@ int readMemoryAdresse(memory memory, uint16_t adresse) {
     }
     else if (adresse <= 0xBFFF) {}
     else if (adresse <= 0xCFFF) {
-        data = memory->wram0[adresse-0xC000];
+        data = memory->wram_0[adresse-0xC000];
     }
     else if (adresse <= 0xDFFF) {
-        data = memory->wramX[adresse-0xD000];
+        data = memory->wram_x[adresse-0xD000];
     }
     else if (adresse <= 0xFDFF) {
         int newAdresse = adresse - 0x2000;
         if (newAdresse < 0xD000) {
-            data = memory->wram0[newAdresse-0xC000];
+            data = memory->wram_0[newAdresse-0xC000];
         }
         else {
-            data = memory->wramX[newAdresse-0xD000];
+            data = memory->wram_x[newAdresse-0xD000];
         }
     }
     else if (adresse <= 0xFE9E) {
@@ -98,35 +98,40 @@ int readMemoryAdresse(memory memory, uint16_t adresse) {
             data = 0xFF;
         }
     }
-    else if (adresse <= 0xFF7F) {}
+    else if (adresse <= 0xFF7F) {
+        data = memory->registre_es[adresse-0xFF00];
+    }
     else if (adresse <= 0xFEFF) {}
     else if (adresse <= 0xFFFE) {}
     else {
-        data = memory->registreIE[0];
+        data = memory->registre_ie[0];
     }
     return data;
-}
+};
 
-void testReadMemoryAdresse(void) {
-    memory memory = initialiseMemory("../roms/Tetris.gb");
+void test_read_memory(void) {
+    Memory memory = create_memory("../roms/Tetris.gb");
     memory->vram[0x1000] = 0xA1;
-    memory->sram[0x1000] = 0xA2;
-    memory->wram0[0xBAD] = 0xA3;
-    memory->wramX[0xBAD] = 0xA4;
+    //memory->sram[0x1000] = 0xA2;
+    memory->wram_0[0xBAD] = 0xA3;
+    memory->wram_x[0xBAD] = 0xA4;
     memory->oam[0x77] = 0xA5;
-    memory->registreIE[0] = 0xA6;
+    memory->registre_es[0x77] = 0xA6;
     memory->hram[0x10] = 0xA7;
-    memory->registreIE[0] = 0xA8;
-    printf("Test rom0 : %#x\n", readMemoryAdresse(memory, 0x2000));
-    printf("Test romX : %#x\n", readMemoryAdresse(memory, 0x5000));
-    printf("Test vram (0xa1) : %#x\n", readMemoryAdresse(memory, 0x9000));
-    printf("Test sram (0xa2) : %#x\n", readMemoryAdresse(memory, 0xB000));
-    printf("Test wram0 (0xa3) : %#x\n", readMemoryAdresse(memory, 0xCBAD));
-    printf("Test wramX (0xa4) : %#x\n", readMemoryAdresse(memory, 0xDBAD));
-    printf("Test Echo Ram 1 (0xa3) : %#x\n", readMemoryAdresse(memory, 0xEBAD));
-    printf("Test Echo Ram 2 (0xa4) : %#x\n", readMemoryAdresse(memory, 0xFBAD));
-    printf("Test OAM (0xa5) : %#x\n", readMemoryAdresse(memory, 0xFE77));
-    printf("Test Registre ES (0xa6) : %#x\n", readMemoryAdresse(memory, 0xFF77));
-    printf("Test HRAM (0xa7) : %#x\n", readMemoryAdresse(memory, 0xFF90));
-    printf("Test Registre IE (0xa8) : %#x\n", readMemoryAdresse(memory, 0xFFFF));
-}
+    memory->registre_ie[0] = 0xA8;
+    printf("*** Test read_memory() ***\n");
+    printf("Test rom0 : %#x\n", read_memory(memory, 0x2000));
+    printf("Test romX : %#x\n", read_memory(memory, 0x5000));
+    printf("Test vram (0xa1) : %#x\n", read_memory(memory, 0x9000));
+    printf("Test sram (0xa2) : %#x\n", read_memory(memory, 0xB000));
+    printf("Test wram_0 (0xa3) : %#x\n", read_memory(memory, 0xCBAD));
+    printf("Test wram_x (0xa4) : %#x\n", read_memory(memory, 0xDBAD));
+    printf("Test Echo Ram 1 (0xa3) : %#x\n", read_memory(memory, 0xEBAD));
+    printf("Test Echo Ram 2 (0xa4) : %#x\n", read_memory(memory, 0xFBAD));
+    printf("Test OAM (0xa5) : %#x\n", read_memory(memory, 0xFE77));
+    printf("Test Registre ES (0xa6) : %#x\n", read_memory(memory, 0xFF77));
+    printf("Test HRAM (0xa7) : %#x\n", read_memory(memory, 0xFF90));
+    printf("Test Registre IE (0xa8) : %#x\n", read_memory(memory, 0xFFFF));
+    printf("\n");
+    destroy_memory(memory);
+};

@@ -25,14 +25,14 @@
 /**
 
 */
-gameBoy newGB(const char *rom) {
-    gameBoy GB = NULL;
-    GB = malloc(sizeof(struct gameBoy));
-    GB->memory = initialiseMemory(rom);
-    return GB;
+GameBoy create_gameboy(const char *rom) {
+    GameBoy gameboy = NULL;
+    gameboy = malloc(sizeof(struct GameBoy));
+    gameboy->memory = create_memory(rom);
+    return gameboy;
 };
 
-void destroyGB(gameBoy GB) {
-    destroyMemory(GB->memory);
-    free(GB);
+void destroy_gameboy(GameBoy gameboy) {
+    destroy_memory(gameboy->memory);
+    free(gameboy);
 }

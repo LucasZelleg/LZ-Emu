@@ -4,22 +4,22 @@
 #ifndef DEF_MEMORYMAP
 #define DEF_MEMORYMAP
 
-typedef struct memory* memory;
-struct memory {
+typedef struct Memory* Memory;
+struct Memory {
     uint8_t* rom;
-    uint8_t boolChargedRom;
+    uint8_t version_mbc;
     uint8_t vram[8192];
-    uint8_t sram[8192];
-    uint8_t wram0[4096];
-    uint8_t wramX[4096];
+    uint8_t* sram;
+    uint8_t wram_0[4096];
+    uint8_t wram_x[4096];
     uint8_t oam[160];
-    uint8_t registresES[128];
+    uint8_t registre_es[128];
     uint8_t hram[127];
-    uint8_t registreIE[1];
+    uint8_t registre_ie[1];
 };
-memory initialiseMemory(const char *rom);
-void destroyMemory(memory memory);
-int readMemoryAdresse(memory memory, uint16_t adresse);
-void testReadMemoryAdresse(void);
+Memory create_memory(const char *rom);
+void destroy_memory(Memory memory);
+int read_memory(Memory memory, uint16_t adresse);
+void test_read_memory(void);
 
 #endif

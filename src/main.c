@@ -23,14 +23,19 @@
 #include "boolean.h"
 
 int main(void) {
+    //Test de fonction
+    test_read_memory();
+
+    //Programme Principal
     char zelda[] = "../roms/Zelda.gb";
     char mario[] = "../roms/Mario1.gb";
     char mario2[] = "../roms/Mario2.gb";
     char tetris[] = "../roms/Tetris.gb";
     char wario[] = "../roms/Wario.gb";
-    gameBoy console = newGB(zelda);
-    testReadMemoryAdresse();
-    destroyGB(console);
+    GameBoy console = create_gameboy(tetris);
+    printf("%#x\n", console->memory->rom[0x5876]);
+    printf("Version MBC de la catouche : MBC%d\n", console->memory->version_mbc);
+    destroy_gameboy(console);
     printf("░░▒▒▓▓██\n");
     return 0;
 }
