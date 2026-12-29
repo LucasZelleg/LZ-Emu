@@ -58,9 +58,11 @@ void destroy_memory(Memory memory) {
 int read_memory(Memory memory, uint16_t adresse) {
     uint8_t data = 0xEE;
     if (adresse <= 0x3FFF) {
+        //A modifié pour les MBC
         data = memory->rom[adresse];
     }
     else if (adresse <= 0x7FFF) {
+        //A modifié pour les MBC
         if (memory->version_mbc == 0) {
             data = memory->rom[adresse];
         }
@@ -69,9 +71,15 @@ int read_memory(Memory memory, uint16_t adresse) {
         }
     }
     else if (adresse <= 0x9FFF) {
+        //A modifié pour le PPU
         data = memory->vram[adresse-0x8000];
     }
-    else if (adresse <= 0xBFFF) {}
+    else if (adresse <= 0xBFFF) {
+        //A modifié pour les MBC
+        if (memory->version_mbc == 0) {
+            data = 0xFF;
+        }
+    }
     else if (adresse <= 0xCFFF) {
         data = memory->wram_0[adresse-0xC000];
     }
@@ -88,21 +96,19 @@ int read_memory(Memory memory, uint16_t adresse) {
         }
     }
     else if (adresse <= 0xFE9E) {
+        //A modifié pour le PPU
         data = memory->oam[adresse-0xFE00];
     }
     else if (adresse <= 0xFEFF) {
-        if (True) {
-            data = 0x00;
-        }
-        else {
-            data = 0xFF;
-        }
+        //A modifié pour le PPU
+        data = 0xFF;
     }
     else if (adresse <= 0xFF7F) {
         data = memory->registre_es[adresse-0xFF00];
     }
-    else if (adresse <= 0xFEFF) {}
-    else if (adresse <= 0xFFFE) {}
+    else if (adresse <= 0xFFFE) {
+        data = memory->hram[adresse-0xFF80];
+    }
     else {
         data = memory->registre_ie[0];
     }
@@ -112,7 +118,6 @@ int read_memory(Memory memory, uint16_t adresse) {
 void test_read_memory(void) {
     Memory memory = create_memory("../roms/Tetris.gb");
     memory->vram[0x1000] = 0xA1;
-    //memory->sram[0x1000] = 0xA2;
     memory->wram_0[0xBAD] = 0xA3;
     memory->wram_x[0xBAD] = 0xA4;
     memory->oam[0x77] = 0xA5;
@@ -123,7 +128,7 @@ void test_read_memory(void) {
     printf("Test rom0 : %#x\n", read_memory(memory, 0x2000));
     printf("Test romX : %#x\n", read_memory(memory, 0x5000));
     printf("Test vram (0xa1) : %#x\n", read_memory(memory, 0x9000));
-    printf("Test sram (0xa2) : %#x\n", read_memory(memory, 0xB000));
+    printf("Test sram (0xff) : %#x\n", read_memory(memory, 0xB000));
     printf("Test wram_0 (0xa3) : %#x\n", read_memory(memory, 0xCBAD));
     printf("Test wram_x (0xa4) : %#x\n", read_memory(memory, 0xDBAD));
     printf("Test Echo Ram 1 (0xa3) : %#x\n", read_memory(memory, 0xEBAD));
