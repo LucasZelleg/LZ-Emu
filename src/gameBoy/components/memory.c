@@ -115,6 +115,21 @@ int read_memory(Memory memory, uint16_t adresse) {
     return data;
 };
 
+void write_memory(Memory memory, uint16_t adresse, uint8_t data) {
+    if (adresse <= 0x3FFF) {}
+    else if (adresse <= 0x7FFF) {}
+    else if (adresse <= 0x9FFF) {}
+    else if (adresse <= 0xBFFF) {}
+    else if (adresse <= 0xCFFF) {}
+    else if (adresse <= 0xDFFF) {}
+    else if (adresse <= 0xFDFF) {}
+    else if (adresse <= 0xFE9E) {}
+    else if (adresse <= 0xFEFF) {}
+    else if (adresse <= 0xFF7F) {}
+    else if (adresse <= 0xFFFE) {}
+    else (adresse <= 0xFFFF) {}
+}
+
 void test_read_memory(void) {
     Memory memory = create_memory("../roms/Tetris.gb");
     memory->vram[0x1000] = 0xA1;

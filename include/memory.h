@@ -20,6 +20,7 @@ struct Memory {
 Memory create_memory(const char *rom);
 void destroy_memory(Memory memory);
 int read_memory(Memory memory, uint16_t adresse);
+void write_memory(Memory memory, uint16_t adresse, uint8_t data);
 void test_read_memory(void);
 
 #endif
